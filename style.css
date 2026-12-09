@@ -63,6 +63,32 @@ h1 { margin: 10px 0; font-size: clamp(27px, 7vw, 38px); line-height: 1.65; }
 .btn:active { transform: scale(.96); }
 .yes { background: linear-gradient(135deg, #ffacd0, #ff6fae); box-shadow: 0 8px 22px rgba(255, 111, 174, .24); }
 .yes:hover { box-shadow: 0 10px 30px rgba(255, 111, 174, .42); transform: translateY(-2px); }
+.yes.is-double { position: relative; z-index: 5; transform: scale(2); }
+.yes.is-double:hover { transform: scale(2) translateY(-2px); }
+.yes.is-double:active { transform: scale(1.92); }
+.khaby-wrap {
+  position: relative;
+  width: min(100%, 310px);
+  margin: 56px auto 0;
+  animation: appear .7s ease both;
+}
+.khaby-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.point-arrow {
+  position: absolute;
+  z-index: 6;
+  top: -54px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 46px;
+  line-height: 1;
+  filter: drop-shadow(0 4px 8px rgba(255, 111, 174, .42));
+  animation: pointBounce .8s ease-in-out infinite alternate;
+}
 .no { background: #ded4e0; position: relative; z-index: 2; }
 .success {
   width: min(100%, 520px);
@@ -100,6 +126,7 @@ h1 { margin: 10px 0; font-size: clamp(27px, 7vw, 38px); line-height: 1.65; }
   z-index: 10;
 }
 @keyframes pulse { 50% { transform: scale(1.13); } }
+@keyframes pointBounce { from { transform: translate(-50%, 5px); } to { transform: translate(-50%, -5px); } }
 @keyframes appear { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: none; } }
 @media (max-width: 420px) {
   .question-card { padding: 28px 16px; }

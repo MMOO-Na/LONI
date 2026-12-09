@@ -2,7 +2,10 @@ const yesBtn = document.getElementById("yesBtn");
 const noBtn = document.getElementById("noBtn");
 const questionCard = document.getElementById("questionCard");
 const successPage = document.getElementById("successPage");
+const hintText = document.getElementById("hintText");
+const khabyWrap = document.getElementById("khabyWrap");
 const canvas = document.getElementById("celebration");
+let noClicks = 0;
 const ctx = canvas.getContext("2d");
 
 function moveNoButton() {
@@ -26,6 +29,24 @@ noBtn.addEventListener("pointerenter", (event) => {
 });
 noBtn.addEventListener("click", (event) => {
   event.preventDefault();
+  noClicks += 1;
+
+  if (noClicks === 3) {
+    hintText.textContent = "خذ راحتك و اختار بصراحة";
+  }
+
+  if (noClicks === 5) {
+    hintText.textContent = "شكلك ما قرأت السؤال 😴";
+    yesBtn.classList.add("yes-double");
+  }
+
+  if (noClicks === 7) {
+    noBtn.hidden = true;
+    khabyWrap.hidden = false;
+    khabyWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return;
+  }
+
   moveNoButton();
 });
 
